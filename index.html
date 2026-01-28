@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Demo Vanilla CamShoot JS 2.0</title>
+    <link rel="stylesheet" href="camshoot.css">
+</head>
+<body>
+
+<div id="cameraContainer"></div>
+
+<div style="margin-top: 50px;">
+    <button id="stop">Stop Camera</button>
+    <button id="reset">Reset Camera</button>
+</div>
+
+<script type="text/javascript" src="camshoot.js"></script>
+
+<script type="text/javascript">
+    document.addEventListener("DOMContentLoaded", function() {
+        
+        // Inisialisasi CamShoot
+        const myCam = new CamShoot("#cameraContainer", {
+            height: 400,
+            width: 300,
+            imagetype: 'jpg', // opsi: png, jpg, webp, gif
+            filename: 'hasil_foto',
+            flasheffect: true
+        });
+
+        // Event Listener untuk tombol Stop
+        document.getElementById("stop").addEventListener("click", function () {
+            myCam.stop();
+        });
+
+        // Event Listener untuk tombol Reset
+        document.getElementById("reset").addEventListener("click", function () {
+            // Hapus isi container lama sebelum reset agar tidak duplikat
+            document.getElementById("cameraContainer").innerHTML = '';
+            myCam.reset();
+        });
+
+        // Cek versi
+        CamShoot.version();
+
+    });
+</script>
+</body>
+</html>
